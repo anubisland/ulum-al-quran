@@ -7,7 +7,7 @@ import { ProgressRing, SectionTitle } from '../components/ui.jsx';
 
 // آية اليوم: تتغير يومياً وتختار آية لها طبقة علمية غنية
 function ayahOfTheDay() {
-  const pool = surahs.flatMap(s => ayahsOf(s).filter(a => a.layers.sabab || a.layers.balagha).map(a => ({ s, a })));
+  const pool = surahs.flatMap(s => ayahsOf(s).filter(a => a.text && (a.layers.sabab || a.layers.balagha)).map(a => ({ s, a })));
   return pool[Math.floor(Date.now() / 864e5) % pool.length];
 }
 

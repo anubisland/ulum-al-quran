@@ -18,7 +18,7 @@ export default function Search() {
         {hits.map((h, i) => h.kind === 'ayah' ? (
           <li key={i}><a href={`#/mushaf/${h.surah.number}/${h.ayah.n}`} className="card block p-4 hover:ring-gold/40">
             <span className="text-xs text-gold">{h.surah.name} : {h.ayah.n}</span>
-            <p className="ayah text-xl">{h.ayah.text}</p></a></li>
+            <p className="ayah text-xl">{h.ayah.text || `سورة ${h.surah.name} — الآية ${h.ayah.n}`}</p></a></li>
         ) : (
           <li key={i}><a href={`#/lesson/${h.lesson.id}`} className="card block p-4">📘 درس: <b>{h.lesson.title}</b></a></li>
         ))}

@@ -14,11 +14,12 @@ export const getSurah = n => surahs.find(s => s.number === Number(n));
 
 export const getChapter = n => chapters.find(c => c.number === Number(n));
 
-// السور ذات الطبقات المراجَعة متاحة فوراً (للرئيسية والبحث)
+// السور ذات الطبقات المراجَعة متاحة فوراً (للرئيسية والبحث). نص الآية مضمَّن هنا لبعض السور فقط؛
+// فإن لم يوجد أُعيدت الآيات ذات الطبقات بلا نص (text = '') بدل التوقف، والنص الكامل يُحمَّل مع loadSurah
 export function ayahsOf(surah) {
-  return text.surahs[surah.number].map((t, i) => ({
-    n: i + 1, key: `${surah.number}:${i + 1}`, text: t, layers: surah.layers[i + 1] || {},
-  }));
+  const own = text.surahs[surah.number];
+  if (own) return own.map((t, i) => ({ n: i + 1, key: `${surah.number}:${i + 1}`, text: t, layers: surah.layers[i + 1] || {} }));
+  return Object.entries(surah.layers).map(([n, layers]) => ({ n: Number(n), key: `${surah.number}:${n}`, text: '', layers }));
 }
 
 async function fetchJson(path) {

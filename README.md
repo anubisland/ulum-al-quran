@@ -28,7 +28,7 @@ npm run build      # بناء النسخة النهائية في dist/
 | آيات الدروس والطبقات المراجَعة | Quran.com API v4 | `npm run fetch:quran` |
 
 - `public/data/quran/{n}.json` و`public/data/mutashabihat/{n}.json`: ملف لكل سورة يُحمَّل عند فتحها.
-- `src/data/surahs.json`: الطبقات المراجَعة (الغريب، أسباب النزول، اللطائف) لـ70 سورة: من الأحقاف إلى الناس كاملةً، مع الفاتحة.
+- `src/data/surahs.json`: الطبقات المراجَعة (الغريب، أسباب النزول، اللطائف) لـ75 سورة: من فصلت إلى الناس كاملةً، مع الفاتحة.
 - `lessons.json` (16 درساً)، `quizzes.json` (34 سؤالاً — تدريب اختياري)، `timeline.json`.
 
 ### المراجعة
