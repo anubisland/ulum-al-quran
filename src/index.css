@@ -26,6 +26,13 @@ body {
   background-size: 80px 80px, 100% 100%;
   box-shadow: 0 2px 0 #C59B27, 0 6px 18px rgb(0 0 0 / 0.25);
 }
+/* القائمة السفلية: نفس الزخرفة بأخضر أفتح قليلاً من الترويسة */
+.islamic-nav {
+  background-color: #14604a;
+  background-image: url('./assets/pattern-header.svg'), linear-gradient(135deg, #1a6b53 0%, #12553f 100%);
+  background-size: 80px 80px, 100% 100%;
+  box-shadow: 0 -2px 0 #C59B27, 0 -6px 18px rgb(0 0 0 / 0.2);
+}
 
 .ayah { font-family: var(--font-quran); line-height: 2.2; }
 @utility card { @apply rounded-2xl bg-white/80 shadow-sm ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10; }
