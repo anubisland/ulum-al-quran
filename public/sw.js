@@ -1,6 +1,6 @@
 // Service worker بسيط: يخزّن هيكل التطبيق مسبقاً، ثم يتبع
 // "الشبكة أولاً" للصفحة و"المخزن أولاً" للملفات الثابتة.
-const CACHE = 'ulum-v2';
+const CACHE = 'ulum-v3';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './header-logo.webp'];
 
 self.addEventListener('install', e => {
