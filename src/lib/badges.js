@@ -6,8 +6,8 @@ export function badgesFor({ lessons: done, quiz, streak, bookmarks }) {
   return [
     { id: 'first', icon: '🌱', title: 'أول الطريق', hint: 'أتمّ أول درس', earned: done.length >= 1 },
     { id: 'lessons', icon: '📜', title: 'طالب العلم', hint: 'أتمّ جميع الدروس', earned: done.length >= lessons.length },
-    { id: 'quiz5', icon: '🎯', title: 'الرامي', hint: 'أجب 5 أسئلة صحيحة', earned: correct >= 5 },
-    { id: 'quizAll', icon: '🏆', title: 'المتقن', hint: 'أجب جميع الأسئلة', earned: correct >= quizzes.length },
+    { id: 'quiz5', icon: '🎯', title: 'الرامي', hint: 'تدريب اختياري: 5 إجابات', earned: correct >= 5 },
+    { id: 'quizAll', icon: '🏆', title: 'المتقن', hint: 'تدريب اختياري: كل الأسئلة', earned: correct >= quizzes.length },
     { id: 'streak', icon: '🔥', title: 'المثابر', hint: '3 أيام متتالية', earned: streak.count >= 3 },
     { id: 'bookmark', icon: '🔖', title: 'المتدبّر', hint: 'احفظ 3 آيات', earned: bookmarks.length >= 3 },
   ];

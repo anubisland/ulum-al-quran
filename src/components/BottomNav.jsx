@@ -5,7 +5,7 @@ const ITEMS = [
   { id: 'mushaf', label: 'المصحف', Icon: BookOpen },
   { id: 'timeline', label: 'الوحي', Icon: Map },
   { id: 'tree', label: 'الشجرة', Icon: Network },
-  { id: 'quiz', label: 'الاختبارات', Icon: Trophy },
+  { id: 'quiz', label: 'تدرّب', Icon: Trophy },
 ];
 
 export default function BottomNav({ current }) {

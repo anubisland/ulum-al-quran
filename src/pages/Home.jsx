@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ChevronLeft } from 'lucide-react';
-import { ayahsOf, lessons, quizzes, surahs, pillars } from '../data/index.js';
+import { ayahsOf, lessons, surahs, pillars } from '../data/index.js';
 import { useProgress } from '../hooks/progress.jsx';
 import { badgesFor } from '../lib/badges.js';
 import { ProgressRing, SectionTitle } from '../components/ui.jsx';
@@ -15,13 +15,14 @@ const MODULES = [
   { href: '#/mushaf', emoji: '📖', title: 'المصحف التفاعلي', desc: 'اضغط الآية لتكشف طبقاتها' },
   { href: '#/timeline', emoji: '🗺️', title: 'خريطة الوحي', desc: 'رحلة النزول زماناً ومكاناً' },
   { href: '#/tree', emoji: '🌳', title: 'شجرة العلوم', desc: 'دروس قصيرة في 5 دقائق' },
-  { href: '#/quiz', emoji: '🏆', title: 'ساحة الاختبار', desc: 'تحديات تفاعلية وأوسمة' },
+  { href: '#/quiz', emoji: '🏆', title: 'تدرّب (اختياري)', desc: 'اختبر فهمك متى شئت' },
 ];
 
 export default function Home() {
   const progress = useProgress();
-  const total = lessons.length + quizzes.length;
-  const done = progress.lessons.length + Object.values(progress.quiz).filter(Boolean).length;
+  // التقدّم يُقاس بالدروس فقط؛ الاختبارات تدريب اختياري لا يدخل في النسبة
+  const total = lessons.length;
+  const done = progress.lessons.length;
   const next = lessons.find(l => !progress.lessons.includes(l.id));
   const { s, a } = ayahOfTheDay();
   const badges = badgesFor(progress);
@@ -38,7 +39,7 @@ export default function Home() {
           <div className="flex-1">
             <p className="text-sm text-white/70">السلام عليكم ورحمة الله</p>
             <h2 className="text-xl font-bold">رحلتك في علوم القرآن</h2>
-            <p className="text-sm text-white/70">{progress.lessons.length} من {lessons.length} دروس · {Object.values(progress.quiz).filter(Boolean).length} إجابة صحيحة</p>
+            <p className="text-sm text-white/70">أتممت {progress.lessons.length} من {lessons.length} درساً</p>
           </div>
         </div>
         {next && (

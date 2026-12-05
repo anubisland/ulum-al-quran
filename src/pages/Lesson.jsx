@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { lessons, quizzes, verse } from '../data/index.js';
 import { useProgress } from '../hooks/progress.jsx';
-import { go } from '../hooks/useRoute.js';
 
 const CARD_ICON = { definition: '📖', compare: '⚖️', example: '🔍', tip: '💡', rule: '📏', timeline: '🕰️' };
 
@@ -43,21 +42,41 @@ function CitedAyah({ ayahKey }) {
   );
 }
 
+// نهاية الدرس: الانتقال إلى الدرس التالي هو المسار الأساسي، والاختبار اختياري لمن أراد
+function LessonComplete({ lesson, hasQuiz }) {
+  const next = lessons[lessons.indexOf(lesson) + 1];
+  return (
+    <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="card p-6 text-center">
+      <div className="text-5xl">🌿</div>
+      <h3 className="mt-2 text-xl font-bold">بارك الله فيك، أتممت درس «{lesson.title}»</h3>
+      <div className="mt-5 flex flex-col gap-2">
+        {next
+          ? <a href={`#/lesson/${next.id}`} className="btn-primary">الدرس التالي: {next.title}<ChevronLeft size={18} /></a>
+          : <a href="#/tree" className="btn-primary">أتممت جميع الدروس — العودة إلى الشجرة</a>}
+        {hasQuiz && <a href={`#/quiz/${lesson.id}`} className="btn-ghost">✍️ اختبر فهمك <span className="text-xs text-slate-500">(اختياري)</span></a>}
+        <a href="#/tree" className="text-sm text-slate-500 underline-offset-4 hover:underline">العودة إلى شجرة العلوم</a>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Lesson({ params }) {
   const lesson = lessons.find(l => l.id === params[0]) || lessons[0];
   const [i, setI] = useState(0);
+  const [done, setDone] = useState(false);
   const { completeLesson } = useProgress();
   const card = lesson.cards[i];
   const last = i === lesson.cards.length - 1;
   const hasQuiz = quizzes.some(q => q.lesson === lesson.id);
 
-  const finish = () => { completeLesson(lesson.id); go(hasQuiz ? `quiz/${lesson.id}` : 'tree'); };
+  const finish = () => { completeLesson(lesson.id); setDone(true); window.scrollTo(0, 0); };
 
   return (
     <div>
       <a href="#/tree" className="text-sm text-slate-500">← شجرة العلوم</a>
       <h2 className="mt-1 text-2xl font-bold text-emerald-deep dark:text-gold">{lesson.title}</h2>
       <p className="text-sm text-slate-500">🎯 {lesson.goal}</p>
+      {done ? <div className="mt-4"><LessonComplete lesson={lesson} hasQuiz={hasQuiz} /></div> : <>
       <div className="my-4 flex gap-1">
         {lesson.cards.map((_, k) => <i key={k} className={`h-1.5 flex-1 rounded-full transition ${k <= i ? 'bg-gold' : 'bg-black/10 dark:bg-white/10'}`} />)}
       </div>
@@ -75,10 +94,11 @@ export default function Lesson({ params }) {
       <div className="mt-4 flex gap-2">
         <button className="btn-ghost" disabled={i === 0} onClick={() => setI(i - 1)}><ChevronRight size={18} />السابق</button>
         {last
-          ? <button className="btn-primary flex-1" onClick={finish}>✓ أتممت الدرس {hasQuiz && '— إلى الاختبار'}</button>
+          ? <button className="btn-primary flex-1" onClick={finish}>✓ أتممت الدرس</button>
           : <button className="btn-primary flex-1" onClick={() => setI(i + 1)}>التالي<ChevronLeft size={18} /></button>}
       </div>
       <p className="mt-2 text-center text-xs text-slate-400">اسحب البطاقة يميناً أو يساراً للتنقل</p>
+      </>}
     </div>
   );
 }

@@ -61,7 +61,7 @@ export default function QuizArena({ params }) {
   }
   return (
     <div>
-      <SectionTitle sub="تحديات قصيرة بعد كل درس، وتُحفظ نتائجك تلقائياً">ساحة الاختبار</SectionTitle>
+      <SectionTitle sub="تدريبات اختيارية لمن أراد أن يختبر فهمه — لا تؤثر في تقدّمك في الدروس">تدرّب واختبر فهمك</SectionTitle>
       <button onClick={() => setActive('all')} className="card mb-4 flex w-full items-center gap-4 bg-gradient-to-l from-gold/20 to-transparent p-5 text-start">
         <span className="text-4xl">⚡</span>
         <span className="flex-1"><b className="text-lg">التحدي الشامل</b><br /><span className="text-sm text-slate-500">{quizzes.length} أسئلة متنوعة</span></span>
