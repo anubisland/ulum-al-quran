@@ -14,6 +14,19 @@
 html, body { overflow-x: hidden; }
 body { @apply bg-parchment text-slate-ink font-ui antialiased dark:bg-[#06100d] dark:text-slate-100; }
 
+/* خلفية إسلامية: نجمة ثمانية متشابكة بخطوط ذهبية خافتة، على غرار «معراج الإتقان» */
+body {
+  background-image: url('./assets/pattern-page.svg'), radial-gradient(ellipse at top, rgb(197 155 39 / 0.08), transparent 60%);
+  background-size: 80px 80px, 100% 100%;
+  background-attachment: fixed;
+}
+.islamic-header {
+  background-color: #0b3a2c;
+  background-image: url('./assets/pattern-header.svg'), linear-gradient(135deg, #0F4C3A 0%, #0a2e24 100%);
+  background-size: 80px 80px, 100% 100%;
+  box-shadow: 0 2px 0 #C59B27, 0 6px 18px rgb(0 0 0 / 0.25);
+}
+
 .ayah { font-family: var(--font-quran); line-height: 2.2; }
 @utility card { @apply rounded-2xl bg-white/80 shadow-sm ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10; }
 @utility chip { @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold; }
