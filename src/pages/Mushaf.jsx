@@ -33,10 +33,10 @@ export default function Mushaf({ params }) {
 
   return (
     <div>
-      <div className="mb-4 flex gap-2">
+      <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {surahs.map(x => (
           <button key={x.number} onClick={() => go(`mushaf/${x.number}`)}
-            className={`btn flex-1 ${x.number === s.number ? 'bg-emerald-deep text-white dark:bg-gold dark:text-slate-ink' : 'btn-ghost'}`}>{x.name}</button>
+            className={`btn shrink-0 ${x.number === s.number ? 'bg-emerald-deep text-white dark:bg-gold dark:text-slate-ink' : 'btn-ghost'}`}>{x.name}</button>
         ))}
       </div>
       <SurahHeader s={s} />
@@ -47,7 +47,8 @@ export default function Mushaf({ params }) {
         <span>· اضغط أي آية لكشف طبقاتها</span>
       </div>
       <article className="card p-5 text-justify">
-        <p className="ayah mb-4 text-center text-2xl text-emerald-deep dark:text-gold">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
+        {/* البسملة في الفاتحة هي الآية الأولى، والتوبة بلا بسملة */}
+        {s.number !== 1 && s.number !== 9 && <p className="ayah mb-4 text-center text-2xl text-emerald-deep dark:text-gold">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>}
         <p className="ayah text-[1.6rem]">
           {ayahs.map(a => (
             <span key={a.n} role="button" tabIndex={0} onClick={() => setOpenN(a.n)} onKeyDown={e => e.key === 'Enter' && setOpenN(a.n)}
