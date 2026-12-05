@@ -25,7 +25,7 @@ export function ayahsOf(surah) {
 // للوصول إلى العنقود كاملاً في تطبيق المتشابهات
 export const MIRAJ_URL = 'https://anubisland.github.io/mutashabihat-app/v2/';
 
-const SURAH_NAMES = { 2: 'البقرة', 4: 'النساء', 9: 'التوبة', 53: 'النجم', 56: 'الواقعة' };
+const SURAH_NAMES = { 2: 'البقرة', 3: 'آل عمران', 4: 'النساء', 8: 'الأنفال', 9: 'التوبة', 15: 'الحجر', 29: 'العنكبوت', 37: 'الصافات', 53: 'النجم', 56: 'الواقعة', 74: 'المدثر', 95: 'التين' };
 
 export function verse(key) {
   const [s, a] = key.split(':').map(Number);

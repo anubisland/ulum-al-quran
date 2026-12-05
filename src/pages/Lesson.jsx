@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { lessons, quizzes } from '../data/index.js';
+import { lessons, quizzes, verse } from '../data/index.js';
 import { useProgress } from '../hooks/progress.jsx';
 import { go } from '../hooks/useRoute.js';
 
@@ -31,6 +31,18 @@ function CardBody({ card }) {
   return <p className="text-lg leading-9">{card.body}</p>;
 }
 
+// الآية المستشهد بها تُعرض من النص الموثّق، لا من نص الدرس
+function CitedAyah({ ayahKey }) {
+  const v = verse(ayahKey);
+  if (!v.text) return null;
+  return (
+    <figure className="mt-4 rounded-xl bg-gold/10 p-4">
+      <p className="ayah text-center text-xl text-emerald-deep dark:text-[#fffdf5]">﴿{v.text}﴾</p>
+      <figcaption className="mt-1 text-center text-xs text-slate-500">{v.surahName} : {v.ayah}</figcaption>
+    </figure>
+  );
+}
+
 export default function Lesson({ params }) {
   const lesson = lessons.find(l => l.id === params[0]) || lessons[0];
   const [i, setI] = useState(0);
@@ -57,6 +69,7 @@ export default function Lesson({ params }) {
           <div className="mb-3 text-3xl">{CARD_ICON[card.type]}</div>
           <h3 className="mb-3 text-xl font-bold">{card.title}</h3>
           <CardBody card={card} />
+          {card.ayah && <CitedAyah ayahKey={card.ayah} />}
         </motion.div>
       </AnimatePresence>
       <div className="mt-4 flex gap-2">

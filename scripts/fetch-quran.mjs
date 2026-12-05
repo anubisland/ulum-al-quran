@@ -5,7 +5,7 @@ import { writeFile } from 'node:fs/promises';
 const API = 'https://api.quran.com/api/v4/quran/verses/uthmani';
 const SURAHS = [1, 49, 96, 103, 108, 110, 112];
 // آيات من سور أخرى تُستعمل في طبقة المتشابهات اللفظية
-const REFS = ['56:74', '53:42', '2:239', '4:94', '9:97', '2:96', '37:182', '95:6', '15:98'];
+const REFS = ['56:74', '53:42', '2:239', '4:94', '9:97', '2:96', '37:182', '95:6', '15:98', '3:7', '2:281', '8:66', '29:43', '2:17', '74:1'];
 
 async function get(query) {
   const res = await fetch(`${API}?${query}`);
