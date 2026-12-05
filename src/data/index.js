@@ -5,6 +5,7 @@ import surahs from './surahs.json';
 import lessonsData from './lessons.json';
 import quizzes from './quizzes.json';
 import timeline from './timeline.json';
+import mutashabihat from './mutashabihat.json';
 
 export { surahs, quizzes, timeline };
 export const { pillars, lessons } = lessonsData;
@@ -12,10 +13,17 @@ export const { pillars, lessons } = lessonsData;
 export const getSurah = n => surahs.find(s => s.number === Number(n));
 
 export function ayahsOf(surah) {
-  return text.surahs[surah.number].map((t, i) => ({
-    n: i + 1, key: `${surah.number}:${i + 1}`, text: t, layers: surah.layers[i + 1] || {},
-  }));
+  return text.surahs[surah.number].map((t, i) => {
+    const key = `${surah.number}:${i + 1}`;
+    const own = surah.layers[i + 1] || {};
+    // عناقيد «معراج الإتقان» المستوردة تُضاف إلى طبقة المتشابهات
+    const clusters = (mutashabihat.byAyah[key] || []).map(id => mutashabihat.clusters[id]);
+    return { n: i + 1, key, text: t, layers: clusters.length ? { ...own, clusters } : own };
+  });
 }
+
+// للوصول إلى العنقود كاملاً في تطبيق المتشابهات
+export const MIRAJ_URL = 'https://anubisland.github.io/mutashabihat-app/v2/';
 
 const SURAH_NAMES = { 2: 'البقرة', 4: 'النساء', 9: 'التوبة', 53: 'النجم', 56: 'الواقعة' };
 

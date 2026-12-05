@@ -56,7 +56,7 @@ export default function Mushaf({ params }) {
               <span className="relative mx-1 inline-flex items-center text-gold">
                 ﴿{toArabicDigits(a.n)}﴾
                 <span className="absolute -top-1 start-1/2 flex gap-0.5">
-                  {Object.keys(LAYERS).filter(k => a.layers[k]).map(k => <i key={k} className={`h-1.5 w-1.5 rounded-full ${LAYERS[k][1]}`} />)}
+                  {Object.keys(LAYERS).filter(k => a.layers[k] || (k === 'mutashabihat' && a.layers.clusters)).map(k => <i key={k} className={`h-1.5 w-1.5 rounded-full ${LAYERS[k][1]}`} />)}
                 </span>
               </span>{' '}
             </span>

@@ -4,6 +4,10 @@ import { Bookmark, BookmarkCheck, Copy, X } from 'lucide-react';
 import { useProgress } from '../hooks/progress.jsx';
 import { GradeBadge } from './ui.jsx';
 import MutashabihDiff from './MutashabihDiff.jsx';
+import ClusterCard from './ClusterCard.jsx';
+
+// تبويب المتشابهات يُعدّ ممتلئاً إذا وُجدت مقارنة يدوية أو عنقود مستورد
+const has = (layers, id) => Boolean(id === 'mutashabihat' ? layers.mutashabihat || layers.clusters : layers[id]);
 
 const TABS = [
   { id: 'gharib', label: 'الغريب', emoji: '📘' },
@@ -30,13 +34,17 @@ function TabBody({ tab, ayah }) {
     </div>
   ) : <Empty>لم يثبت لهذه الآية سبب نزول خاص بإسناد صحيح.</Empty>;
   if (tab === 'balagha') return l.balagha ? <p className="leading-8">✨ {l.balagha}</p> : <Empty>لا توجد لطيفة مسجّلة لهذه الآية بعد.</Empty>;
-  return l.mutashabihat ? (
-    <div className="space-y-4">{l.mutashabihat.map(m => <MutashabihDiff key={m.ref} fromKey={ayah.key} toKey={m.ref} note={m.note} />)}</div>
-  ) : <Empty>لا متشابهات مسجّلة لهذه الآية.</Empty>;
+  if (!has(l, 'mutashabihat')) return <Empty>لا متشابهات مسجّلة لهذه الآية.</Empty>;
+  return (
+    <div className="space-y-4">
+      {(l.mutashabihat || []).map(m => <MutashabihDiff key={m.ref} fromKey={ayah.key} toKey={m.ref} note={m.note} />)}
+      {(l.clusters || []).map(c => <ClusterCard key={c.id} cluster={c} currentKey={ayah.key} />)}
+    </div>
+  );
 }
 
 export default function AyahSheet({ ayah, surahName, onClose }) {
-  const [tab, setTab] = useState(() => TABS.find(t => ayah.layers[t.id])?.id || 'gharib');
+  const [tab, setTab] = useState(() => TABS.find(t => has(ayah.layers, t.id))?.id || 'gharib');
   const { bookmarks, toggleBookmark } = useProgress();
   const saved = bookmarks.includes(ayah.key);
 
@@ -57,7 +65,7 @@ export default function AyahSheet({ ayah, surahName, onClose }) {
         <div className="mb-4 grid grid-cols-4 gap-1 rounded-2xl bg-black/5 p-1 dark:bg-white/5">
           {TABS.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)}
-              className={`rounded-xl py-2 text-xs font-semibold transition ${tab === t.id ? 'bg-emerald-deep text-white dark:bg-gold dark:text-slate-ink' : ''} ${ayah.layers[t.id] ? '' : 'opacity-50'}`}>
+              className={`rounded-xl py-2 text-xs font-semibold transition ${tab === t.id ? 'bg-emerald-deep text-white dark:bg-gold dark:text-slate-ink' : ''} ${has(ayah.layers, t.id) ? '' : 'opacity-50'}`}>
               {t.emoji}<br />{t.label}
             </button>
           ))}
