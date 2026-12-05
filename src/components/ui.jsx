@@ -13,7 +13,7 @@ const GRADE_STYLE = {
   'حسن': 'bg-sky-600/15 text-sky-700 dark:text-sky-300',
   'ضعيف الإسناد': 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
 };
-export const GradeBadge = ({ grade }) => <span className={`chip ${GRADE_STYLE[grade] || 'bg-slate-500/15'}`}>{grade.startsWith('ضعيف') ? '⚠' : '✓'} {grade}</span>;
+export const GradeBadge = ({ grade }) => <span className={`chip ${GRADE_STYLE[grade] || GRADE_STYLE[Object.keys(GRADE_STYLE).find(k => grade.startsWith(k))] || 'bg-slate-500/15'}`}>{grade.startsWith('ضعيف') ? '⚠' : '✓'} {grade}</span>;
 
 export function TypeBadge({ type }) {
   const makki = type === 'مكية';
