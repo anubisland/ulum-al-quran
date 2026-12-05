@@ -9,9 +9,9 @@ const ICONS = { Landmark, PenLine, Lightbulb, Sparkles };
 // الموضوعات التي لها درس جاهز؛ وبقية الموضوعات تظهر «قريباً»
 const TOPIC_LESSON = {
   'المكي والمدني': 'makki-madani', 'أسباب النزول': 'asbab', 'أول ما نزل وآخر ما نزل': 'awwal-akhir', 'جمع القرآن وتدوينه': 'jam',
-  'القراءات المتواترة والشاذة': 'qiraat', 'الرسم العثماني': 'rasm',
-  'المحكم والمتشابه': 'muhkam', 'الناسخ والمنسوخ': 'naskh',
-  'إعجاز القرآن': 'ijaz-bayani', 'أمثال القرآن': 'amthal',
+  'القراءات المتواترة والشاذة': 'qiraat', 'علم التجويد': 'tajwid', 'الرسم العثماني': 'rasm', 'الوقف والابتداء': 'waqf',
+  'المحكم والمتشابه': 'muhkam', 'الناسخ والمنسوخ': 'naskh', 'العام والخاص': 'aam-khass', 'غريب القرآن': 'gharib',
+  'إعجاز القرآن': 'ijaz-bayani', 'أمثال القرآن': 'amthal', 'أقسام القرآن': 'aqsam', 'قصص القرآن': 'qasas',
 };
 
 function Pillar({ p, index, open, onToggle, done }) {
