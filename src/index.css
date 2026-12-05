@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-parchment: #FAF8F5;
+  --color-emerald-deep: #0F4C3A;
+  --color-gold: #C59B27;
+  --color-slate-ink: #1E293B;
+  --font-ui: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-quran: "Amiri", "Scheherazade New", serif;
+}
+
+html, body { overflow-x: hidden; }
+body { @apply bg-parchment text-slate-ink font-ui antialiased dark:bg-[#06100d] dark:text-slate-100; }
+
+.ayah { font-family: var(--font-quran); line-height: 2.2; }
+@utility card { @apply rounded-2xl bg-white/80 shadow-sm ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition active:scale-95; }
+@utility btn-primary { @apply btn bg-emerald-deep text-white hover:bg-emerald-deep/90 dark:bg-gold dark:text-slate-ink; }
+@utility btn-ghost { @apply btn ring-1 ring-black/10 hover:bg-black/5 dark:ring-white/15 dark:hover:bg-white/10; }
+/* أيقونات الاتجاه تُعكس في الواجهة العربية */
+.flip-rtl { transform: scaleX(-1); }

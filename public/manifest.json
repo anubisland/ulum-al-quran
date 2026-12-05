@@ -1,0 +1,25 @@
+{
+  "name": "علوم القرآن الكريم",
+  "short_name": "علوم القرآن",
+  "description": "تعلّم علوم القرآن الكريم بطريقة تفاعلية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#0F4C3A",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
