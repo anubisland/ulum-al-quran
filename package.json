@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "fetch:quran": "node scripts/fetch-quran.mjs",
     "import:mutashabihat": "node scripts/import-mutashabihat.mjs",
-    "fetch:full-quran": "node scripts/fetch-full-quran.mjs"
+    "fetch:full-quran": "node scripts/fetch-full-quran.mjs",
+    "mark:tafsir-groups": "node scripts/mark-tafsir-groups.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.1",
