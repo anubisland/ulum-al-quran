@@ -3,11 +3,12 @@
 // فلا يُعرض أي HTML مستورد داخل التطبيق.
 //
 // الاستعمال: npm run import:mutashabihat [-- <path/to/mutashabihat-app/data/surahs.json>]
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const SRC = process.argv[2] || new URL('../../mutashabihat-app/data/surahs.json', import.meta.url);
-const OUT = new URL('../src/data/mutashabihat.json', import.meta.url);
-const OURS = JSON.parse(await readFile(new URL('../src/data/surahs.json', import.meta.url), 'utf8')).map(s => s.number);
+// ملف صغير لكل سورة يُحمَّل عند فتحها، فلا يدخل في حزمة التطبيق
+const OUT_DIR = new URL('../public/data/mutashabihat/', import.meta.url);
+const OURS = Array.from({ length: 114 }, (_, i) => i + 1); // المصحف كاملاً
 
 const TYPE_LABELS = {
   ziyada: 'زيادة ونقص', fasila: 'اختلاف الفاصلة', kalima: 'إبدال كلمة', harf: 'إبدال حرف أو أداة',
@@ -91,6 +92,12 @@ for (const k of keys) {
   }
 }
 
-await writeFile(OUT, JSON.stringify({ source: 'anubisland/mutashabihat-app', clusters, byAyah }, null, 1));
+await mkdir(OUT_DIR, { recursive: true });
+for (const surah of OURS) {
+  const ayahKeys = Object.keys(byAyah).filter(k => k.startsWith(`${surah}:`));
+  const ids = [...new Set(ayahKeys.flatMap(k => byAyah[k]))];
+  const own = { byAyah: Object.fromEntries(ayahKeys.map(k => [k, byAyah[k]])), clusters: Object.fromEntries(ids.map(id => [id, clusters[id]])) };
+  await writeFile(new URL(`${surah}.json`, OUT_DIR), JSON.stringify(own));
+}
 console.log(`clusters: ${Object.keys(clusters).length}, ayahs linked: ${Object.keys(byAyah).length}`);
 if (unmatchedBasmala.length) console.warn(`basmala not found at start of ${unmatchedBasmala.length} first ayahs (left unchanged):`, unmatchedBasmala.slice(0, 10));

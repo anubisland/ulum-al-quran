@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { getSurah, timeline } from '../data/index.js';
+import { timeline } from '../data/index.js';
 import { SectionTitle, TypeBadge } from '../components/ui.jsx';
 
 const { places, surahs } = timeline;
@@ -69,7 +69,7 @@ export default function Timeline() {
           </div>
           <p className="mt-2 leading-7">🕰️ {current.event}</p>
           <p className="mt-1 text-sm leading-7 text-slate-600 dark:text-slate-300">📍 {placeOf(current.place).name}: {placeOf(current.place).note}</p>
-          {getSurah(current.number) && <a href={`#/mushaf/${current.number}`} className="btn-primary mt-3">افتح السورة في المصحف التفاعلي</a>}
+          <a href={`#/mushaf/${current.number}`} className="btn-primary mt-3">افتح السورة في المصحف التفاعلي</a>
         </motion.div>
       )}
       <p className="mt-4 text-xs text-slate-500">ترتيب النزول وفق الجدول المعتمد في مصحف المدينة وموقع تنزيل، وهو اجتهادي تقريبي عند العلماء.</p>

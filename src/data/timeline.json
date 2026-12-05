@@ -78,6 +78,22 @@
    "event": "أم الكتاب والسبع المثاني"
   },
   {
+   "number": 111,
+   "name": "المسد",
+   "order": 6,
+   "type": "مكية",
+   "place": "makkah",
+   "event": "الجهر بالدعوة على الصفا"
+  },
+  {
+   "number": 93,
+   "name": "الضحى",
+   "order": 11,
+   "type": "مكية",
+   "place": "makkah",
+   "event": "تسلية النبي ﷺ بعد فتور الوحي"
+  },
+  {
    "number": 103,
    "name": "العصر",
    "order": 13,
@@ -92,6 +108,30 @@
    "type": "مكية",
    "place": "makkah",
    "event": "تسلية النبي ﷺ أمام شانئيه"
+  },
+  {
+   "number": 109,
+   "name": "الكافرون",
+   "order": 18,
+   "type": "مكية",
+   "place": "makkah",
+   "event": "البراءة من الشرك"
+  },
+  {
+   "number": 113,
+   "name": "الفلق",
+   "order": 20,
+   "type": "مكية",
+   "place": "makkah",
+   "event": "المعوّذة الأولى"
+  },
+  {
+   "number": 114,
+   "name": "الناس",
+   "order": 21,
+   "type": "مكية",
+   "place": "makkah",
+   "event": "المعوّذة الثانية"
   },
   {
    "number": 112,

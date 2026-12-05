@@ -5,21 +5,54 @@ import surahs from './surahs.json';
 import lessonsData from './lessons.json';
 import quizzes from './quizzes.json';
 import timeline from './timeline.json';
-import mutashabihat from './mutashabihat.json';
+import chapters from './chapters.json';
 
-export { surahs, quizzes, timeline };
+export { surahs, quizzes, timeline, chapters };
 export const { pillars, lessons } = lessonsData;
 
 export const getSurah = n => surahs.find(s => s.number === Number(n));
 
+export const getChapter = n => chapters.find(c => c.number === Number(n));
+
+// السور ذات الطبقات المراجَعة متاحة فوراً (للرئيسية والبحث)
 export function ayahsOf(surah) {
-  return text.surahs[surah.number].map((t, i) => {
-    const key = `${surah.number}:${i + 1}`;
-    const own = surah.layers[i + 1] || {};
-    // عناقيد «معراج الإتقان» المستوردة تُضاف إلى طبقة المتشابهات
-    const clusters = (mutashabihat.byAyah[key] || []).map(id => mutashabihat.clusters[id]);
-    return { n: i + 1, key, text: t, layers: clusters.length ? { ...own, clusters } : own };
-  });
+  return text.surahs[surah.number].map((t, i) => ({
+    n: i + 1, key: `${surah.number}:${i + 1}`, text: t, layers: surah.layers[i + 1] || {},
+  }));
+}
+
+async function fetchJson(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  return res.json();
+}
+
+const surahCache = new Map();
+
+// تحميل سورة كاملة من المصحف: النص الموثّق + التفسير الميسّر + المتشابهات
+// المستوردة، ثم تُدمج الطبقات المراجَعة (الغريب، السبب، اللطيفة) إن وُجدت
+export function loadSurah(n) {
+  n = Number(n);
+  if (!surahCache.has(n)) {
+    const promise = Promise.all([
+      fetchJson(`./data/quran/${n}.json`),
+      fetchJson(`./data/mutashabihat/${n}.json`),
+    ]).then(([quran, mut]) => {
+      const meta = getChapter(n);
+      const curated = getSurah(n);
+      const ayahs = quran.ayahs.map((a, i) => {
+        const key = `${n}:${i + 1}`;
+        const clusters = (mut.byAyah[key] || []).map(id => mut.clusters[id]);
+        const tafsir = a.m ? { text: a.m, range: a.g } : null;
+        return { n: i + 1, key, text: a.t, layers: { ...(curated?.layers[i + 1] || {}), tafsir, ...(clusters.length ? { clusters } : {}) } };
+      });
+      return { ...meta, ...(curated || {}), curated: Boolean(curated), ayahs };
+    });
+    // عند الفشل لا نُبقي الوعد المرفوض في الذاكرة حتى تنجح المحاولة التالية
+    promise.catch(() => surahCache.delete(n));
+    surahCache.set(n, promise);
+  }
+  return surahCache.get(n);
 }
 
 // للوصول إلى العنقود كاملاً في تطبيق المتشابهات
@@ -30,7 +63,7 @@ const SURAH_NAMES = { 2: 'البقرة', 3: 'آل عمران', 4: 'النساء'
 export function verse(key) {
   const [s, a] = key.split(':').map(Number);
   const own = text.surahs[s]?.[a - 1];
-  return { key, text: own ?? text.refs[key], surahName: getSurah(s)?.name ?? SURAH_NAMES[s] ?? `سورة ${s}`, ayah: a };
+  return { key, text: own ?? text.refs[key], surahName: getChapter(s)?.name ?? SURAH_NAMES[s] ?? `سورة ${s}`, ayah: a };
 }
 
 const TASHKEEL = /[ؐ-ًؚ-ٰٟۖ-ۭـ]/g;

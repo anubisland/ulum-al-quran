@@ -1,6 +1,6 @@
 // Service worker بسيط: يخزّن هيكل التطبيق مسبقاً، ثم يتبع
 // "الشبكة أولاً" للصفحة و"المخزن أولاً" للملفات الثابتة.
-const CACHE = 'ulum-v3';
+const CACHE = 'ulum-v4';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './header-logo.webp'];
 
 self.addEventListener('install', e => {
@@ -20,11 +20,23 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(request).catch(() => caches.match('./index.html')));
     return;
   }
-  e.respondWith(caches.match(request).then(hit => hit || fetch(request).then(res => {
+  const save = res => {
     if (res.ok && (res.type === 'basic' || res.type === 'cors')) {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(request, copy));
     }
     return res;
-  })));
+  };
+  // ملفات /assets/ تحمل بصمة في اسمها فلا تتغير: المخزن أولاً.
+  // أما البيانات والملفات بلا بصمة: تُعرض من المخزن فوراً وتُحدَّث في الخلفية
+  if (new URL(request.url).pathname.includes('/assets/')) {
+    e.respondWith(caches.match(request).then(hit => hit || fetch(request).then(save)));
+    return;
+  }
+  e.respondWith(caches.match(request).then(hit => {
+    const fresh = fetch(request).then(save);
+    if (!hit) return fresh;
+    e.waitUntil(fresh.catch(err => console.warn('Background refresh failed:', request.url, err)));
+    return hit;
+  }));
 });

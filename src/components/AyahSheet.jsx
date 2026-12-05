@@ -10,6 +10,7 @@ import ClusterCard from './ClusterCard.jsx';
 const has = (layers, id) => Boolean(id === 'mutashabihat' ? layers.mutashabihat || layers.clusters : layers[id]);
 
 const TABS = [
+  { id: 'tafsir', label: 'التفسير', emoji: '📖' },
   { id: 'gharib', label: 'الغريب', emoji: '📘' },
   { id: 'sabab', label: 'سبب النزول', emoji: '📜' },
   { id: 'balagha', label: 'اللطيفة', emoji: '✨' },
@@ -20,6 +21,13 @@ const Empty = ({ children }) => <p className="py-6 text-center text-sm text-slat
 
 function TabBody({ tab, ayah }) {
   const l = ayah.layers;
+  if (tab === 'tafsir') return l.tafsir ? (
+    <div className="space-y-3">
+      {l.tafsir.range && <span className="chip bg-gold/15 text-gold">تفسير الآيات {l.tafsir.range[0]}–{l.tafsir.range[1]} معاً</span>}
+      <p className="leading-8">{l.tafsir.text}</p>
+      <p className="text-xs text-slate-500">التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف</p>
+    </div>
+  ) : <Empty>التفسير غير متاح لهذه الآية.</Empty>;
   if (tab === 'gharib') return l.gharib ? (
     <dl className="space-y-2">{l.gharib.map(g => (
       <div key={g.word} className="flex gap-3 rounded-xl bg-black/[.03] p-3 dark:bg-white/5">
@@ -62,7 +70,7 @@ export default function AyahSheet({ ayah, surahName, onClose }) {
           <button className="btn-ghost !p-2" aria-label="إغلاق" onClick={onClose}><X size={18} /></button>
         </div>
         <p className="ayah mb-4 text-center text-2xl text-emerald-deep dark:text-[#fffdf5]">{ayah.text}</p>
-        <div className="mb-4 grid grid-cols-4 gap-1 rounded-2xl bg-black/5 p-1 dark:bg-white/5">
+        <div className="mb-4 grid grid-cols-5 gap-1 rounded-2xl bg-black/5 p-1 dark:bg-white/5">
           {TABS.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)}
               className={`rounded-xl py-2 text-xs font-semibold transition ${tab === t.id ? 'bg-emerald-deep text-white dark:bg-gold dark:text-slate-ink' : ''} ${has(ayah.layers, t.id) ? '' : 'opacity-50'}`}>

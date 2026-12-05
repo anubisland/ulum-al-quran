@@ -8,8 +8,12 @@ export function SectionTitle({ children, sub }) {
   );
 }
 
-const GRADE_STYLE = { 'صحيح': 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300', 'حسن': 'bg-sky-600/15 text-sky-700 dark:text-sky-300' };
-export const GradeBadge = ({ grade }) => <span className={`chip ${GRADE_STYLE[grade] || 'bg-slate-500/15'}`}>✓ {grade}</span>;
+const GRADE_STYLE = {
+  'صحيح': 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300',
+  'حسن': 'bg-sky-600/15 text-sky-700 dark:text-sky-300',
+  'ضعيف الإسناد': 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+};
+export const GradeBadge = ({ grade }) => <span className={`chip ${GRADE_STYLE[grade] || 'bg-slate-500/15'}`}>{grade.startsWith('ضعيف') ? '⚠' : '✓'} {grade}</span>;
 
 export function TypeBadge({ type }) {
   const makki = type === 'مكية';

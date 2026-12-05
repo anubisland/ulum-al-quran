@@ -1,0 +1,800 @@
+[
+ {
+  "number": 1,
+  "name": "الفاتحة",
+  "type": "مكية",
+  "order": 5,
+  "verses": 7
+ },
+ {
+  "number": 2,
+  "name": "البقرة",
+  "type": "مدنية",
+  "order": 87,
+  "verses": 286
+ },
+ {
+  "number": 3,
+  "name": "آل عمران",
+  "type": "مدنية",
+  "order": 89,
+  "verses": 200
+ },
+ {
+  "number": 4,
+  "name": "النساء",
+  "type": "مدنية",
+  "order": 92,
+  "verses": 176
+ },
+ {
+  "number": 5,
+  "name": "المائدة",
+  "type": "مدنية",
+  "order": 112,
+  "verses": 120
+ },
+ {
+  "number": 6,
+  "name": "الأنعام",
+  "type": "مكية",
+  "order": 55,
+  "verses": 165
+ },
+ {
+  "number": 7,
+  "name": "الأعراف",
+  "type": "مكية",
+  "order": 39,
+  "verses": 206
+ },
+ {
+  "number": 8,
+  "name": "الأنفال",
+  "type": "مدنية",
+  "order": 88,
+  "verses": 75
+ },
+ {
+  "number": 9,
+  "name": "التوبة",
+  "type": "مدنية",
+  "order": 113,
+  "verses": 129
+ },
+ {
+  "number": 10,
+  "name": "يونس",
+  "type": "مكية",
+  "order": 51,
+  "verses": 109
+ },
+ {
+  "number": 11,
+  "name": "هود",
+  "type": "مكية",
+  "order": 52,
+  "verses": 123
+ },
+ {
+  "number": 12,
+  "name": "يوسف",
+  "type": "مكية",
+  "order": 53,
+  "verses": 111
+ },
+ {
+  "number": 13,
+  "name": "الرعد",
+  "type": "مدنية",
+  "order": 96,
+  "verses": 43
+ },
+ {
+  "number": 14,
+  "name": "ابراهيم",
+  "type": "مكية",
+  "order": 72,
+  "verses": 52
+ },
+ {
+  "number": 15,
+  "name": "الحجر",
+  "type": "مكية",
+  "order": 54,
+  "verses": 99
+ },
+ {
+  "number": 16,
+  "name": "النحل",
+  "type": "مكية",
+  "order": 70,
+  "verses": 128
+ },
+ {
+  "number": 17,
+  "name": "الإسراء",
+  "type": "مكية",
+  "order": 50,
+  "verses": 111
+ },
+ {
+  "number": 18,
+  "name": "الكهف",
+  "type": "مكية",
+  "order": 69,
+  "verses": 110
+ },
+ {
+  "number": 19,
+  "name": "مريم",
+  "type": "مكية",
+  "order": 44,
+  "verses": 98
+ },
+ {
+  "number": 20,
+  "name": "طه",
+  "type": "مكية",
+  "order": 45,
+  "verses": 135
+ },
+ {
+  "number": 21,
+  "name": "الأنبياء",
+  "type": "مكية",
+  "order": 73,
+  "verses": 112
+ },
+ {
+  "number": 22,
+  "name": "الحج",
+  "type": "مدنية",
+  "order": 103,
+  "verses": 78
+ },
+ {
+  "number": 23,
+  "name": "المؤمنون",
+  "type": "مكية",
+  "order": 74,
+  "verses": 118
+ },
+ {
+  "number": 24,
+  "name": "النور",
+  "type": "مدنية",
+  "order": 102,
+  "verses": 64
+ },
+ {
+  "number": 25,
+  "name": "الفرقان",
+  "type": "مكية",
+  "order": 42,
+  "verses": 77
+ },
+ {
+  "number": 26,
+  "name": "الشعراء",
+  "type": "مكية",
+  "order": 47,
+  "verses": 227
+ },
+ {
+  "number": 27,
+  "name": "النمل",
+  "type": "مكية",
+  "order": 48,
+  "verses": 93
+ },
+ {
+  "number": 28,
+  "name": "القصص",
+  "type": "مكية",
+  "order": 49,
+  "verses": 88
+ },
+ {
+  "number": 29,
+  "name": "العنكبوت",
+  "type": "مكية",
+  "order": 85,
+  "verses": 69
+ },
+ {
+  "number": 30,
+  "name": "الروم",
+  "type": "مكية",
+  "order": 84,
+  "verses": 60
+ },
+ {
+  "number": 31,
+  "name": "لقمان",
+  "type": "مكية",
+  "order": 57,
+  "verses": 34
+ },
+ {
+  "number": 32,
+  "name": "السجدة",
+  "type": "مكية",
+  "order": 75,
+  "verses": 30
+ },
+ {
+  "number": 33,
+  "name": "الأحزاب",
+  "type": "مدنية",
+  "order": 90,
+  "verses": 73
+ },
+ {
+  "number": 34,
+  "name": "سبإ",
+  "type": "مكية",
+  "order": 58,
+  "verses": 54
+ },
+ {
+  "number": 35,
+  "name": "فاطر",
+  "type": "مكية",
+  "order": 43,
+  "verses": 45
+ },
+ {
+  "number": 36,
+  "name": "يس",
+  "type": "مكية",
+  "order": 41,
+  "verses": 83
+ },
+ {
+  "number": 37,
+  "name": "الصافات",
+  "type": "مكية",
+  "order": 56,
+  "verses": 182
+ },
+ {
+  "number": 38,
+  "name": "ص",
+  "type": "مكية",
+  "order": 38,
+  "verses": 88
+ },
+ {
+  "number": 39,
+  "name": "الزمر",
+  "type": "مكية",
+  "order": 59,
+  "verses": 75
+ },
+ {
+  "number": 40,
+  "name": "غافر",
+  "type": "مكية",
+  "order": 60,
+  "verses": 85
+ },
+ {
+  "number": 41,
+  "name": "فصلت",
+  "type": "مكية",
+  "order": 61,
+  "verses": 54
+ },
+ {
+  "number": 42,
+  "name": "الشورى",
+  "type": "مكية",
+  "order": 62,
+  "verses": 53
+ },
+ {
+  "number": 43,
+  "name": "الزخرف",
+  "type": "مكية",
+  "order": 63,
+  "verses": 89
+ },
+ {
+  "number": 44,
+  "name": "الدخان",
+  "type": "مكية",
+  "order": 64,
+  "verses": 59
+ },
+ {
+  "number": 45,
+  "name": "الجاثية",
+  "type": "مكية",
+  "order": 65,
+  "verses": 37
+ },
+ {
+  "number": 46,
+  "name": "الأحقاف",
+  "type": "مكية",
+  "order": 66,
+  "verses": 35
+ },
+ {
+  "number": 47,
+  "name": "محمد",
+  "type": "مدنية",
+  "order": 95,
+  "verses": 38
+ },
+ {
+  "number": 48,
+  "name": "الفتح",
+  "type": "مدنية",
+  "order": 111,
+  "verses": 29
+ },
+ {
+  "number": 49,
+  "name": "الحجرات",
+  "type": "مدنية",
+  "order": 106,
+  "verses": 18
+ },
+ {
+  "number": 50,
+  "name": "ق",
+  "type": "مكية",
+  "order": 34,
+  "verses": 45
+ },
+ {
+  "number": 51,
+  "name": "الذاريات",
+  "type": "مكية",
+  "order": 67,
+  "verses": 60
+ },
+ {
+  "number": 52,
+  "name": "الطور",
+  "type": "مكية",
+  "order": 76,
+  "verses": 49
+ },
+ {
+  "number": 53,
+  "name": "النجم",
+  "type": "مكية",
+  "order": 23,
+  "verses": 62
+ },
+ {
+  "number": 54,
+  "name": "القمر",
+  "type": "مكية",
+  "order": 37,
+  "verses": 55
+ },
+ {
+  "number": 55,
+  "name": "الرحمن",
+  "type": "مدنية",
+  "order": 97,
+  "verses": 78
+ },
+ {
+  "number": 56,
+  "name": "الواقعة",
+  "type": "مكية",
+  "order": 46,
+  "verses": 96
+ },
+ {
+  "number": 57,
+  "name": "الحديد",
+  "type": "مدنية",
+  "order": 94,
+  "verses": 29
+ },
+ {
+  "number": 58,
+  "name": "المجادلة",
+  "type": "مدنية",
+  "order": 105,
+  "verses": 22
+ },
+ {
+  "number": 59,
+  "name": "الحشر",
+  "type": "مدنية",
+  "order": 101,
+  "verses": 24
+ },
+ {
+  "number": 60,
+  "name": "الممتحنة",
+  "type": "مدنية",
+  "order": 91,
+  "verses": 13
+ },
+ {
+  "number": 61,
+  "name": "الصف",
+  "type": "مدنية",
+  "order": 109,
+  "verses": 14
+ },
+ {
+  "number": 62,
+  "name": "الجمعة",
+  "type": "مدنية",
+  "order": 110,
+  "verses": 11
+ },
+ {
+  "number": 63,
+  "name": "المنافقون",
+  "type": "مدنية",
+  "order": 104,
+  "verses": 11
+ },
+ {
+  "number": 64,
+  "name": "التغابن",
+  "type": "مدنية",
+  "order": 108,
+  "verses": 18
+ },
+ {
+  "number": 65,
+  "name": "الطلاق",
+  "type": "مدنية",
+  "order": 99,
+  "verses": 12
+ },
+ {
+  "number": 66,
+  "name": "التحريم",
+  "type": "مدنية",
+  "order": 107,
+  "verses": 12
+ },
+ {
+  "number": 67,
+  "name": "الملك",
+  "type": "مكية",
+  "order": 77,
+  "verses": 30
+ },
+ {
+  "number": 68,
+  "name": "القلم",
+  "type": "مكية",
+  "order": 2,
+  "verses": 52
+ },
+ {
+  "number": 69,
+  "name": "الحاقة",
+  "type": "مكية",
+  "order": 78,
+  "verses": 52
+ },
+ {
+  "number": 70,
+  "name": "المعارج",
+  "type": "مكية",
+  "order": 79,
+  "verses": 44
+ },
+ {
+  "number": 71,
+  "name": "نوح",
+  "type": "مكية",
+  "order": 71,
+  "verses": 28
+ },
+ {
+  "number": 72,
+  "name": "الجن",
+  "type": "مكية",
+  "order": 40,
+  "verses": 28
+ },
+ {
+  "number": 73,
+  "name": "المزمل",
+  "type": "مكية",
+  "order": 3,
+  "verses": 20
+ },
+ {
+  "number": 74,
+  "name": "المدثر",
+  "type": "مكية",
+  "order": 4,
+  "verses": 56
+ },
+ {
+  "number": 75,
+  "name": "القيامة",
+  "type": "مكية",
+  "order": 31,
+  "verses": 40
+ },
+ {
+  "number": 76,
+  "name": "الانسان",
+  "type": "مدنية",
+  "order": 98,
+  "verses": 31
+ },
+ {
+  "number": 77,
+  "name": "المرسلات",
+  "type": "مكية",
+  "order": 33,
+  "verses": 50
+ },
+ {
+  "number": 78,
+  "name": "النبإ",
+  "type": "مكية",
+  "order": 80,
+  "verses": 40
+ },
+ {
+  "number": 79,
+  "name": "النازعات",
+  "type": "مكية",
+  "order": 81,
+  "verses": 46
+ },
+ {
+  "number": 80,
+  "name": "عبس",
+  "type": "مكية",
+  "order": 24,
+  "verses": 42
+ },
+ {
+  "number": 81,
+  "name": "التكوير",
+  "type": "مكية",
+  "order": 7,
+  "verses": 29
+ },
+ {
+  "number": 82,
+  "name": "الإنفطار",
+  "type": "مكية",
+  "order": 82,
+  "verses": 19
+ },
+ {
+  "number": 83,
+  "name": "المطففين",
+  "type": "مكية",
+  "order": 86,
+  "verses": 36
+ },
+ {
+  "number": 84,
+  "name": "الإنشقاق",
+  "type": "مكية",
+  "order": 83,
+  "verses": 25
+ },
+ {
+  "number": 85,
+  "name": "البروج",
+  "type": "مكية",
+  "order": 27,
+  "verses": 22
+ },
+ {
+  "number": 86,
+  "name": "الطارق",
+  "type": "مكية",
+  "order": 36,
+  "verses": 17
+ },
+ {
+  "number": 87,
+  "name": "الأعلى",
+  "type": "مكية",
+  "order": 8,
+  "verses": 19
+ },
+ {
+  "number": 88,
+  "name": "الغاشية",
+  "type": "مكية",
+  "order": 68,
+  "verses": 26
+ },
+ {
+  "number": 89,
+  "name": "الفجر",
+  "type": "مكية",
+  "order": 10,
+  "verses": 30
+ },
+ {
+  "number": 90,
+  "name": "البلد",
+  "type": "مكية",
+  "order": 35,
+  "verses": 20
+ },
+ {
+  "number": 91,
+  "name": "الشمس",
+  "type": "مكية",
+  "order": 26,
+  "verses": 15
+ },
+ {
+  "number": 92,
+  "name": "الليل",
+  "type": "مكية",
+  "order": 9,
+  "verses": 21
+ },
+ {
+  "number": 93,
+  "name": "الضحى",
+  "type": "مكية",
+  "order": 11,
+  "verses": 11
+ },
+ {
+  "number": 94,
+  "name": "الشرح",
+  "type": "مكية",
+  "order": 12,
+  "verses": 8
+ },
+ {
+  "number": 95,
+  "name": "التين",
+  "type": "مكية",
+  "order": 28,
+  "verses": 8
+ },
+ {
+  "number": 96,
+  "name": "العلق",
+  "type": "مكية",
+  "order": 1,
+  "verses": 19
+ },
+ {
+  "number": 97,
+  "name": "القدر",
+  "type": "مكية",
+  "order": 25,
+  "verses": 5
+ },
+ {
+  "number": 98,
+  "name": "البينة",
+  "type": "مدنية",
+  "order": 100,
+  "verses": 8
+ },
+ {
+  "number": 99,
+  "name": "الزلزلة",
+  "type": "مدنية",
+  "order": 93,
+  "verses": 8
+ },
+ {
+  "number": 100,
+  "name": "العاديات",
+  "type": "مكية",
+  "order": 14,
+  "verses": 11
+ },
+ {
+  "number": 101,
+  "name": "القارعة",
+  "type": "مكية",
+  "order": 30,
+  "verses": 11
+ },
+ {
+  "number": 102,
+  "name": "التكاثر",
+  "type": "مكية",
+  "order": 16,
+  "verses": 8
+ },
+ {
+  "number": 103,
+  "name": "العصر",
+  "type": "مكية",
+  "order": 13,
+  "verses": 3
+ },
+ {
+  "number": 104,
+  "name": "الهمزة",
+  "type": "مكية",
+  "order": 32,
+  "verses": 9
+ },
+ {
+  "number": 105,
+  "name": "الفيل",
+  "type": "مكية",
+  "order": 19,
+  "verses": 5
+ },
+ {
+  "number": 106,
+  "name": "قريش",
+  "type": "مكية",
+  "order": 29,
+  "verses": 4
+ },
+ {
+  "number": 107,
+  "name": "الماعون",
+  "type": "مكية",
+  "order": 17,
+  "verses": 7
+ },
+ {
+  "number": 108,
+  "name": "الكوثر",
+  "type": "مكية",
+  "order": 15,
+  "verses": 3
+ },
+ {
+  "number": 109,
+  "name": "الكافرون",
+  "type": "مكية",
+  "order": 18,
+  "verses": 6
+ },
+ {
+  "number": 110,
+  "name": "النصر",
+  "type": "مدنية",
+  "order": 114,
+  "verses": 3
+ },
+ {
+  "number": 111,
+  "name": "المسد",
+  "type": "مكية",
+  "order": 6,
+  "verses": 5
+ },
+ {
+  "number": 112,
+  "name": "الإخلاص",
+  "type": "مكية",
+  "order": 22,
+  "verses": 4
+ },
+ {
+  "number": 113,
+  "name": "الفلق",
+  "type": "مكية",
+  "order": 20,
+  "verses": 5
+ },
+ {
+  "number": 114,
+  "name": "الناس",
+  "type": "مكية",
+  "order": 21,
+  "verses": 6
+ }
+]
