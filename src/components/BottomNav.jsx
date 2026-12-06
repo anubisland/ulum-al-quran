@@ -11,7 +11,7 @@ const ITEMS = [
 export default function BottomNav({ current }) {
   const active = current === 'lesson' ? 'tree' : current;
   return (
-    <nav className="islamic-nav fixed inset-x-0 bottom-0 z-30 rounded-t-[1.5rem] pb-[env(safe-area-inset-bottom)]">
+    <nav className="islamic-nav pb-[env(safe-area-inset-bottom)]">
       <ul className="mx-auto grid max-w-3xl grid-cols-5">
         {ITEMS.map(({ id, label, Icon }) => {
           const on = active === id;

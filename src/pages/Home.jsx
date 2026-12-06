@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Headphones, Play } from 'lucide-react';
 import { ayahsOf, lessons, surahs, pillars } from '../data/index.js';
 import { useProgress } from '../hooks/progress.jsx';
+import { useAudio } from '../hooks/audio.jsx';
 import { badgesFor } from '../lib/badges.js';
 import { ProgressRing, SectionTitle } from '../components/ui.jsx';
 
@@ -20,12 +21,21 @@ const MODULES = [
 
 export default function Home() {
   const progress = useProgress();
+  const { lastAudio, resumeLastAudio, playAll } = useAudio();
   // التقدّم يُقاس بالدروس فقط؛ الاختبارات تدريب اختياري لا يدخل في النسبة
   const total = lessons.length;
   const done = progress.lessons.length;
   const next = lessons.find(l => !progress.lessons.includes(l.id));
+  const lastAudioLesson = lastAudio ? lessons.find(l => l.id === lastAudio.lessonId) : null;
   const { s, a } = ayahOfTheDay();
   const badges = badgesFor(progress);
+
+  const fmtPos = (ms) => {
+    const sec = Math.max(0, Math.floor((ms || 0) / 1000));
+    const m = Math.floor(sec / 60);
+    const s2 = sec % 60;
+    return `${m}:${s2 < 10 ? '0' : ''}${s2}`;
+  };
 
   return (
     <div>
@@ -48,6 +58,24 @@ export default function Home() {
             <ChevronLeft />
           </a>
         )}
+        <button
+          type="button"
+          onClick={lastAudioLesson ? resumeLastAudio : () => playAll(next?.id)}
+          className="relative mt-2.5 flex w-full items-center justify-between rounded-xl bg-gold/20 px-4 py-2.5 text-start transition hover:bg-gold/30"
+        >
+          <span className="flex items-center gap-2.5">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-gold text-slate-ink">
+              {lastAudioLesson ? <Play size={14} fill="currentColor" /> : <Headphones size={15} />}
+            </span>
+            <span>
+              <span className="block text-[11px] text-gold">
+                {lastAudioLesson ? `استكمال الاستماع · ${fmtPos(lastAudio.positionMs)}` : 'الاستماع للدروس صوتياً'}
+              </span>
+              <b className="text-sm">{lastAudioLesson ? lastAudioLesson.title : 'استمع للمنهج كاملًا (16 درساً)'}</b>
+            </span>
+          </span>
+          <ChevronLeft size={18} className="text-gold" />
+        </button>
       </section>
 
       <SectionTitle sub={`سورة ${s.name} · الآية ${a.n}`}>آية اليوم</SectionTitle>
