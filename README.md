@@ -41,4 +41,6 @@ npm run build      # بناء النسخة النهائية في dist/
 
 ## Hosting
 
-Served at https://ulum-quran.elwazir.org (self-hosted, alongside GitHub Pages). Deploy with `scripts/deploy_elwazir.sh` (builds, then rsyncs `dist/` over Cloudflare Access SSH).
+Served at https://ulum-quran.elwazir.org (self-hosted, alongside GitHub Pages). Deploy with `scripts/deploy_elwazir.sh` (builds, then rsyncs `dist/` over Cloudflare Access SSH). Run it from an up-to-date checkout of `main`.
+
+Requirements: Node 20+ (`npm ci && npm run build`); Python is only needed for `npm run generate:audio`.
