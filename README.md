@@ -38,3 +38,7 @@ npm run build      # بناء النسخة النهائية في dist/
 - مصادر التأليف: الصحيح المسند من أسباب النزول (الوادعي)، السراج في بيان غريب القرآن، مباحث في علوم القرآن (القطان).
 
 التقدّم والإعدادات محفوظة محلياً في `localStorage` ولا توجد أي مفاتيح API في الواجهة.
+
+## Hosting
+
+Served at https://ulum-quran.elwazir.org (self-hosted, alongside GitHub Pages). Deploy with `scripts/deploy_elwazir.sh` (builds, then rsyncs `dist/` over Cloudflare Access SSH).
