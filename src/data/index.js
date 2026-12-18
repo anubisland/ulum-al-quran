@@ -57,7 +57,7 @@ export function loadSurah(n) {
 }
 
 // للوصول إلى العنقود كاملاً في تطبيق المتشابهات
-export const MIRAJ_URL = 'https://anubisland.github.io/mutashabihat-app/v2/';
+export const MIRAJ_URL = 'https://mutashabihat.elwazir.org/v2/';
 
 const SURAH_NAMES = { 2: 'البقرة', 3: 'آل عمران', 4: 'النساء', 8: 'الأنفال', 9: 'التوبة', 12: 'يوسف', 15: 'الحجر', 29: 'العنكبوت', 37: 'الصافات', 53: 'النجم', 56: 'الواقعة', 73: 'المزمل', 74: 'المدثر', 95: 'التين' };
 
